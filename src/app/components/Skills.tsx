@@ -65,7 +65,7 @@ function Marquee({ items, reverse = false }: { items: Skill[]; reverse?: boolean
         <ul
           key={copy}
           aria-hidden={copy === 1}
-          className={`flex shrink-0 animate-marquee gap-4 pr-4 group-hover:[animation-play-state:paused] motion-reduce:animate-none ${
+          className={`flex shrink-0 animate-marquee gap-3 pr-3 group-hover:[animation-play-state:paused] motion-reduce:animate-none ${
             reverse ? "[animation-direction:reverse]" : ""
           } ${
             copy === 1
@@ -76,10 +76,10 @@ function Marquee({ items, reverse = false }: { items: Skill[]; reverse?: boolean
           {items.map((skill) => (
             <li
               key={skill.label}
-              className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-white/85 backdrop-blur transition-colors hover:border-orange-400/60 hover:text-white"
+              className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 font-mono text-sm text-white/80 transition-colors hover:border-orange-400/60 hover:text-white"
             >
-              <span className="text-2xl text-orange-300">{skill.icon}</span>
-              <span className="whitespace-nowrap font-medium">{skill.label}</span>
+              <span className="text-lg text-orange-400">{skill.icon}</span>
+              <span className="whitespace-nowrap">{skill.label}</span>
             </li>
           ))}
         </ul>
@@ -90,12 +90,11 @@ function Marquee({ items, reverse = false }: { items: Skill[]; reverse?: boolean
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="scroll-mt-20 bg-[linear-gradient(to_top,#000,#381a5f_80%)] py-24 text-white sm:py-32"
-    >
-      <SectionTitle eyebrow="Toolbox" title="Skills" />
-      <div className="space-y-5">
+    <section id="skills" className="relative scroll-mt-24 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1180px] px-5">
+        <SectionTitle eyebrow="// skills" title="Toolbox" />
+      </div>
+      <div className="space-y-4">
         <Marquee items={build} />
         <Marquee items={dataAndAi} reverse />
       </div>

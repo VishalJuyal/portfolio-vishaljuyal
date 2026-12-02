@@ -33,25 +33,27 @@ export function Reveal({
 export function SectionTitle({
   eyebrow,
   title,
-  accent,
+  right,
 }: {
   eyebrow: string;
   title: string;
-  accent?: string;
+  right?: string;
 }) {
   return (
-    <Reveal className="mb-14 text-center sm:mb-20">
-      <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-orange-300/80">
-        {eyebrow}
-      </p>
-      <h2 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
-        {title}{" "}
-        {accent && (
-          <span className="bg-gradient-to-r from-orange-300 to-pink-400 bg-clip-text text-transparent">
-            {accent}
-          </span>
-        )}
-      </h2>
+    <Reveal className="mb-10 flex items-end justify-between gap-4">
+      <div>
+        <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-orange-400/90">
+          {eyebrow}
+        </p>
+        <h2 className="text-4xl font-semibold tracking-[-0.045em] text-white sm:text-[54px]">
+          {title}
+        </h2>
+      </div>
+      {right && (
+        <span className="shrink-0 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs text-white/60">
+          {right}
+        </span>
+      )}
     </Reveal>
   );
 }
