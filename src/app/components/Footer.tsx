@@ -1,45 +1,37 @@
-import React from "react";
-import { FaLinkedin, FaTwitter, FaGithub } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
-function Footer() {
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-juyal-b1328a208", icon: <FaLinkedin size={22} /> },
+  { label: "GitHub", href: "https://github.com/VishalJuyal", icon: <FaGithub size={22} /> },
+  { label: "X", href: "https://x.com/VishalJuyal9", icon: <FaXTwitter size={22} /> },
+];
+
+export default function Footer() {
   return (
-    <div className="bg-[#000]">
-      <div
-        className="text-white/70 py-8 max-w-[1000px] mx-auto border-t border-gray-700 pt-4
-        flex flex-col sm:flex-row justify-between items-center sm:space-x-6"
-      >
-        <h1 className="text-3xl font-bold text-center sm:text-left">
-          Vishal Juyal
-        </h1>
-        <div className="flex space-x-6 mt-4 sm:mt-0 justify-center sm:justify-start">
-          <a
-            href="https://www.linkedin.com/in/vishal-juyal-b1328a208"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-gray-300"
-          >
-            <FaLinkedin size={24} />
-          </a>
-          <a
-            href="https://github.com/VishalJuyal"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-gray-300"
-          >
-            <FaGithub size={24} />
-          </a>
-          <a
-            href="https://x.com/VishalJuyal9"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-gray-300"
-          >
-            <FaTwitter size={24} />
+    <footer className="border-t border-white/10 bg-black text-white/60">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-8 sm:flex-row">
+        <p className="text-lg font-bold text-white">
+          Vishal Juyal<span className="text-orange-400">.</span>
+        </p>
+        <div className="flex items-center gap-6">
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              className="transition duration-300 hover:-translate-y-0.5 hover:text-white"
+            >
+              {s.icon}
+            </a>
+          ))}
+          <a href="#top" className="text-sm transition-colors hover:text-white">
+            Back to top ↑
           </a>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
-
-export default Footer;

@@ -14,8 +14,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Vishal portfolio",
-  description: "created on nextjs",
+  title: "Vishal Juyal | Full Stack AI Engineer",
+  description:
+    "Full Stack AI Engineer building voice AI, LLM agents and web products. Projects include GlimTalk and Dispatchino.",
 };
 
 export default function RootLayout({
@@ -26,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         {children}
       </body>

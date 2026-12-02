@@ -1,99 +1,70 @@
-import React from "react";
-import Image from "next/image";
+"use client";
+import Image, { type StaticImageData } from "next/image";
+import { motion } from "framer-motion";
 import book from "../assets/book.png";
 import pc from "../assets/pc.png";
 import card from "../assets/card.png";
+import { SectionTitle, ease } from "./common/Reveal";
 
-function About() {
+const cards: { title: string; text: string; img: StaticImageData; wide: boolean }[] = [
+  {
+    title: "Education",
+    img: book,
+    wide: true,
+    text: "B.Tech in Computer Science from Maharshi Dayanand University, grounded in algorithms, software engineering, and data analytics, fueling a blend of solid fundamentals and modern product thinking.",
+  },
+  {
+    title: "Problem-Solving",
+    img: pc,
+    wide: false,
+    text: "I debug problems end-to-end, whether it’s scaling a RAG chatbot, tuning SQL/Python pipelines, or optimizing UX flows for better engagement.",
+  },
+  {
+    title: "Experience",
+    img: card,
+    wide: false,
+    text: "3+ years of industry experience building scalable products at Dispatchino, BehtarZindagi, InsuranceDekho, and Assimilate.",
+  },
+  {
+    title: "Technical Skills",
+    img: pc,
+    wide: true,
+    text: "Full-stack + AI toolkit: LLM agents, voice AI, React, Next.js, TypeScript, Tailwind, Node.js, Express, NestJS, Python/FastAPI, LangChain, SQL, MongoDB, PostgreSQL, Prisma, AWS, Docker, and vector DBs such as FAISS.",
+  },
+];
+
+export default function About() {
   return (
-    <div className="w-full bg-[#000] mx-auto p-5" id="about">
-      <h1 className="text-white text-3xl sm:text-6xl max-w-[320px] mx-auto font-semibold p-4">
-        About <span className="text-orange-400">Me</span>
-      </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-8 gap-6 place-items-center">
-        <div className="w-full sm:col-span-5 relative bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400 via-purple-700 to-orange-800 opacity-30 animate-gradient-xy"></div>
-          <div className="flex flex-col sm:flex-row p-6">
-            <Image
-              src={book}
-              alt="book"
-              className="w-1/2 sm:w-auto h-auto sm:h-[130px] object-contain"
-            />
-            <div className="flex flex-col mt-4 sm:mt-0 sm:ml-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-white/80">
-                Education
-              </h2>
-              <p className="text-sm sm:text-lg text-white/70 mt-2">
-                B.Tech in Computer Science from Maharshi Dayanand University,
-                grounded in algorithms, software engineering, and data
-                analytics, fueling a blend of solid fundamentals and modern
-                product thinking.
-              </p>
+    <section id="about" className="scroll-mt-20 bg-black px-5 py-24 sm:py-32">
+      <SectionTitle eyebrow="Who I am" title="About" accent="me" />
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-8">
+        {cards.map((c, i) => (
+          <motion.div
+            key={c.title}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, delay: (i % 2) * 0.12, ease }}
+            whileHover={{ y: -6 }}
+            className={`group relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 backdrop-blur-lg ${
+              c.wide ? "sm:col-span-5" : "sm:col-span-3"
+            }`}
+          >
+            <div className="animate-gradient-xy absolute inset-0 bg-gradient-to-r from-orange-400 via-purple-700 to-orange-800 opacity-20 transition-opacity duration-500 group-hover:opacity-40" />
+            <div className="relative flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+              <Image
+                src={c.img}
+                alt=""
+                className="h-24 w-24 shrink-0 object-contain transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:h-28 sm:w-28"
+              />
+              <div>
+                <h3 className="text-xl font-bold text-white sm:text-2xl">{c.title}</h3>
+                <p className="mt-2 text-white/75 sm:text-lg">{c.text}</p>
+              </div>
             </div>
-          </div>
-        </div>
-        <div className="w-full sm:col-span-3 relative bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400 via-purple-700 to-orange-800 opacity-30 animate-gradient-xy"></div>
-          <div className="flex flex-col sm:flex-row p-6">
-            <Image
-              src={pc}
-              alt="pc"
-              className="w-1/2 sm:w-auto h-auto sm:h-[130px] object-contain"
-            />
-            <div className="flex flex-col mt-4 sm:mt-0 sm:ml-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-white/80">
-                Problem-Solving
-              </h2>
-              <p className="text-sm sm:text-lg text-white/70 mt-2">
-                I debug problems end-to-end, whether it’s scaling a RAG chatbot,
-                tuning SQL/Python pipelines, or optimizing UX flows for better
-                engagement.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="w-full sm:col-span-3 relative bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400 via-purple-700 to-orange-800 opacity-30 animate-gradient-xy"></div>
-          <div className="flex flex-col sm:flex-row p-6">
-            <Image
-              src={card}
-              alt="card"
-              className="w-1/2 sm:w-auto h-auto sm:h-[130px] object-contain"
-            />
-            <div className="flex flex-col mt-4 sm:mt-0 sm:ml-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-white/80">
-                Experience
-              </h2>
-              <p className="text-sm sm:text-lg text-white/70 mt-2">
-                I have more than two years of experience in real-world industry
-                with some great scalable projects like Assimilate, BehtarZindagi, and InsuranceDekho.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="w-full sm:col-span-5 relative bg-white/10 backdrop-blur-lg border border-white/20 rounded-xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-orange-400 via-purple-700 to-orange-800 opacity-30 animate-gradient-xy"></div>
-          <div className="flex flex-col sm:flex-row p-6">
-            <Image
-              src={pc}
-              alt="pc"
-              className="w-1/2 sm:w-auto h-auto sm:h-[130px] object-contain"
-            />
-            <div className="flex flex-col mt-4 sm:mt-0 sm:ml-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-white/80">
-                Technical Skills
-              </h2>
-              <p className="text-sm sm:text-lg text-white/70 mt-2">
-                Full-stack + AI toolkit: React, Next.js, Tailwind, Node.js,
-                Express, NestJS, Python/FastAPI, LangChain, SQL, MongoDB,
-                PostgreSQL, Prisma, AWS, Docker, and vector DBs such as Faiss.
-              </p>
-            </div>
-          </div>
-        </div>
+          </motion.div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
-
-export default About;

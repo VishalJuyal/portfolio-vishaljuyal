@@ -1,164 +1,309 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import SimCore from "../assets/simCore.png"
-import simGraphs from "../assets/simGraphs.png"
-import sentiment from "../assets/sentiment.png";
+import Image, { type StaticImageData } from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
+import glimAbc from "../assets/glimtalk-abc.webp";
+import glimTutor from "../assets/glimtalk-tutor.webp";
+import glimHindi from "../assets/glimtalk-hindi.webp";
+import dispatchino from "../assets/dispatchino.jpg";
+import assimilate from "../assets/projectAssimilate.png";
+import simCore from "../assets/simCore.png";
 import chatbot from "../assets/chatbot.png";
-import asmNews from "../assets/asmNews.png"
-import asmNews2 from "../assets/asmNews2.png"
-import project1 from "../assets/projectAssimilate.png";
-import agritech1 from "../assets/agritech1.png";
-import agritech2 from "../assets/agritech2.png";
-import agritech3 from "../assets/agritech3.png";
-import agritech4 from "../assets/agritech4.png";
-import agritech5 from "../assets/agritech5.png";
-import project2 from "../assets/proj1.png";
-import project3 from "../assets/proj2.png";
-import project4 from "../assets/proj3.png";
-import project5 from "../assets/proj4.png";
-import Slider from "react-slick";
+import sentiment from "../assets/sentiment.png";
+import simGraphs from "../assets/simGraphs.png";
+import asmNews from "../assets/asmNews.png";
+import asmNews2 from "../assets/asmNews2.png";
+import { SectionTitle, ease } from "./common/Reveal";
 
-function Portfolio() {
-  const projects = [
-    {
-      title: "Agromatic AI Commerce Platform",
-      desc: "Led the agriculture-focused ecommerce experience for Behtar Zindagi, combining a storefront, equipment catalog, and AI assistant into one stack. Built an AI-enabled chatbot that recommends implements, answers agronomy questions. Developed seller tooling, multilingual UX, and farmer onboarding journeys, while wiring secure Razorpay payment integration and analytics-driven event tracking.",
-      devstack: "Next.js, Node.js, TypeScript, PostgreSQL, TailwindCSS, shadcn/ui, Razorpay",
-      link: "https://agromatic.behtarzindagi.in/",
-      git: "",
-      src: [agritech1, agritech2, agritech3, agritech4, agritech5],
-    },
-    {
-      title: "Assimilate Cryptocurrency Platform (Assimilate.cc)",
-      desc: "Developed a comprehensive full-stack platform for the Assimilate cryptocurrency, highlighting key metrics and analysis such as mindshare, market cap, holder distribution, sentiment ratings, and real-time price data with ChatBot. Engineered the backend with Node.js, PostgreSQL, and Prisma ORM for robust data management, utilizing Ether.js for seamless blockchain integration tailored to Assimilate. Built an interactive frontend using Vue.js, featuring real-time data visualization through dynamic graphs and an intuitive user interface. Integrated a real-time chatbot powered by a large language model (LLM) to provide instant user support and insights about the Assimilate coin. Deployed the platform on AWS, ensuring scalability and reliability.",
-      devstack: "VueJs, TailwindCSS, NodeJs, PostGresSQL, Web3, AWS",
-      link: "https://assimilate.cc/",
-      git: "",
-      src: [project1, SimCore, chatbot, sentiment, simGraphs],
-    },
-    {
-      title: "Assimilate News Platform (Assimilate.news)",
-      desc: "• Developed a full-stack news platform for the Assimilate corp, delivering real-time updates, articles, and community insights to keep users informed about the coin’s ecosystem. Engineered the backend with Node.js and PostgreSQL for efficient content management and fast delivery of news data. Designed a sleek, responsive frontend using React.js, featuring a modern, minimalist UI with smooth navigation, dynamic content rendering, and a focus on readability and user engagement. Integrated PostHog for in-depth analysis of user visits, tracking behavior and engagement metrics to optimize the platform’s performance and user experience. Deployed the platform on AWS, ensuring scalability and high availability to support growing traffic and provide a seamless experience across devices.",
-      devstack: "ReactJs, TailwindCSS, Redux, NodeJs, PostGresSQL, LLM, AWS",
-      link: "https://assimilate.news/",
-      git: "",
-      src: [asmNews, asmNews2],
-    },
-    {
-      title: "Chat App",
-      desc: "real-time chat application using ReactJS and Firebase that allows users to communicate seamlessly. The app features instant messaging, the ability to share pictures and files alongside text, and a secure login and registration system powered by Firebase Authentication. With a responsive design for both mobile and desktop, it ensures a smooth and engaging experience. The integration of Firebase Cloud Storage enables reliable multimedia sharing, making conversations more dynamic and interactive.",
-      devstack: "Reactjs,CSS,Redux,Firebase",
-      link: "https://chat-app-delta-black.vercel.app/login/",
-      git: "https://github.com/VishalJuyal/chat-app",
-      src: [project2],
-    },
-    {
-      title: "Meal Order App",
-      desc: "Created a user-friendly food ordering application with ReactJS and CSS, allowing users to browse meals, add items to their cart, and place orders. The app focuses on simplicity and efficiency, ensuring a delightful user experience for meal selection and ordering.",
-      devstack: "Reactjs,CSS,ContextAPI",
-      link: "https://meal-order-app-theta.vercel.app/",
-      git: "https://github.com/VishalJuyal/meal-order-app",
-      src: [project4],
-    },
-    // {
-    //   title: "Mental Health Care",
-    //   desc: "Mental Health Care is a platform designed to streamline mental health services. Users can securely register, log in, book appointments with professionals, and view their appointment history. It offers a user-friendly interface and efficient functionality to enhance access to mental health support.",
-    //   devstack: "Next.js, TailwindCSS, Node.js, TypeScript, Express.js, and MongoDB",
-    //   link: "https://health-care-project-jz2jin460-vishaljuyals-projects.vercel.app/",
-    //   git: "https://github.com/VishalJuyal/healthCare-backend",
-    //   src: [project5],
-    // },
-    // {
-    //   title: "Ecommerce Website",
-    //   desc: "Developed a dynamic ecommerce platform using ReactJS and CSS, featuring seamless API integration for fetching products. The platform includes an Add to Cart functionality, along with secure login and registration systems for users, providing a smooth and efficient shopping experienc",
-    //   devstack: "Reactjs,CSS,Redux",
-    //   link: "https://ecoomerce-store-vercel.vercel.app/",
-    //   git: "https://github.com/VishalJuyal/Ecommerce-store",
-    //   src: [project3],
-    // },
-  ];
+type Project = {
+  title: string;
+  role: string;
+  desc: string;
+  points: string[];
+  stack: string[];
+  link: string;
+  phones?: StaticImageData[];
+  shots?: StaticImageData[];
+};
 
-  const sliderSettings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 1800,
-    arrows: false,
-  };
+const projects: Project[] = [
+  {
+    title: "GlimTalk",
+    role: "AI English tutor · built and launched solo",
+    desc: "An English-learning app that teaches from the alphabet to B1, with help in Hindi, French or Spanish, and Glim, an AI tutor that role-plays real-life conversations and corrects your grammar.",
+    points: [
+      "Speech recognition, natural text-to-speech and an AI voice chat after lessons",
+      "Paid plans with Polar and Razorpay (UPI), streaks and PostHog analytics",
+      "LLM fallback across several providers, so the tutor stays up",
+    ],
+    stack: ["React", "TypeScript", "Express", "Turso", "Clerk", "Polar", "Razorpay", "PostHog"],
+    link: "https://glimtalk.com",
+    phones: [glimAbc, glimTutor, glimHindi],
+  },
+  {
+    title: "Dispatchino",
+    role: "Voice AI for freight dispatch · Software Engineer (AI)",
+    desc: "Voice AI that answers 420 ms after the caller stops talking (p50). Freight dispatchers use it for broker calls, rate negotiation and load booking.",
+    points: [
+      "Low-latency AI voice calls with live handover to a human dispatcher",
+      "AI SMS agent with tool calls, and shared memory across AI and manual calls",
+      "Chrome extension that brings calling and load details into dispatchers' workflow",
+    ],
+    stack: ["React", "TypeScript", "TanStack", "Convex", "AI SDK", "LiveKit", "Telnyx"],
+    link: "https://www.dispatchino.com",
+    shots: [dispatchino],
+  },
+  {
+    title: "Assimilate Crypto Platform",
+    role: "Analytics and AI chatbot for the Assimilate coin",
+    desc: "A full-stack platform showing mindshare, market cap, holder distribution, sentiment ratings and real-time prices, with an LLM chatbot that answers questions about the coin.",
+    points: [
+      "Node.js, PostgreSQL and Prisma backend with Ethers.js blockchain data",
+      "Vue.js frontend with real-time charts",
+      "Deployed on AWS for scale and reliability",
+    ],
+    stack: ["Vue.js", "TailwindCSS", "Node.js", "PostgreSQL", "Prisma", "Web3", "AWS"],
+    link: "https://assimilate.cc/",
+    shots: [assimilate, simCore, chatbot, sentiment, simGraphs],
+  },
+  {
+    title: "Assimilate News",
+    role: "Real-time news for the Assimilate ecosystem",
+    desc: "A news platform with real-time updates, articles and community insights about the coin's ecosystem.",
+    points: [
+      "Minimal, readable React UI with dynamic content",
+      "Node.js and PostgreSQL backend for fast content delivery",
+      "PostHog analytics on visits and engagement; deployed on AWS",
+    ],
+    stack: ["React", "TailwindCSS", "Redux", "Node.js", "PostgreSQL", "LLM", "AWS"],
+    link: "https://assimilate.news/",
+    shots: [asmNews, asmNews2],
+  },
+];
 
+const fan = [
+  { x: "-58%", rotate: -9, y: 18, z: 0 },
+  { x: "0%", rotate: 0, y: -12, z: 10 },
+  { x: "58%", rotate: 9, y: 18, z: 0 },
+];
+
+function PhoneStack({ images, title }: { images: StaticImageData[]; title: string }) {
   return (
-    <div className="text-white bg-gradient-to-b from-black to-[#381a5f] py-0 sm:py-0 px-4" id="portfolio">
-      <h1 className="text-white text-3xl sm:text-6xl font-semibold text-center mb-12">
-        Projects
-      </h1>
-      <div className="max-w-6xl mx-auto space-y-20">
-        {projects.map((project, index) => (
+    <div className="relative mx-auto flex h-[420px] w-full max-w-[560px] items-center justify-center sm:h-[520px]">
+      <div aria-hidden className="absolute inset-12 rounded-full bg-purple-600/30 blur-3xl" />
+      {images.map((img, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-[40%] max-w-[210px]"
+          style={{ zIndex: fan[i].z }}
+          initial={{ x: "0%", rotate: 0, y: 60, opacity: 0 }}
+          whileInView={{ x: fan[i].x, rotate: fan[i].rotate, y: fan[i].y, opacity: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1, delay: 0.15 + i * 0.1, ease }}
+        >
           <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 75 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className={`flex flex-col items-center gap-10 ${index % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"}`}
+            animate={{ y: [0, i === 1 ? -12 : -6, 0] }}
+            transition={{ duration: 5 + i, repeat: Infinity, ease: "easeInOut" }}
+            className="overflow-hidden rounded-[1.8rem] border-[6px] border-neutral-900 bg-neutral-900 shadow-2xl shadow-black/60 ring-1 ring-white/10"
           >
-            <div className="w-full md:w-1/2 text-center md:text-left flex flex-col items-center md:items-start space-y-4">
-              <h2 className="text-5xl text-white/60">{`0${index + 1}`}</h2>
-              <h3 className="text-2xl sm:text-3xl font-bold">{project.title}</h3>
-              <p className="text-sm sm:text-lg text-white/70 text-justify sm:text-left max-w-full px-2 sm:px-0">
-                {project.desc}
-              </p>
-              <p className="text-lg font-semibold text-orange-400 break-words block sm:inline">{project.devstack}</p>
-              <div className="flex gap-4 mt-2">
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="underline">
-                  Link
-                </a>
-                {project.git && (
-                  <a href={project.git} target="_blank" rel="noopener noreferrer" className="underline">
-                    Git
-                  </a>
-                )}
-              </div>
-            </div>
-            <div className="w-full max-w-[640px] aspect-video overflow-hidden rounded-2xl shadow-xl border border-white/10 bg-black">
-              {project.src.length > 1 ? (
-                <Slider {...sliderSettings} className="w-full h-full">
-                  {project.src.map((img, i) => (
-                    <div key={i} className="w-full h-full">
-                      <Image
-                        src={img}
-                        alt={`${project.title} ${i}`}
-                        width={1280}
-                        height={720}
-                        className="w-full h-full object-cover"
-                        priority
-                      />
-                    </div>
-                  ))}
-                </Slider>
-              ) : (
-                <div className="w-full h-full">
-                  <Image
-                    src={project.src[0]}
-                    alt={project.title}
-                    width={1280}
-                    height={720}
-                    className="w-full h-full object-cover"
-                    priority
-                  />
-                </div>
-              )}
-            </div>
-
+            <Image
+              src={img}
+              alt={`${title} app screen ${i + 1}`}
+              sizes="210px"
+              className="h-auto w-full"
+            />
           </motion.div>
-        ))}
-      </div>
+        </motion.div>
+      ))}
     </div>
   );
 }
 
-export default Portfolio;
+function BrowserFrame({
+  images,
+  title,
+  link,
+}: {
+  images: StaticImageData[];
+  title: string;
+  link: string;
+}) {
+  const [index, setIndex] = useState(0);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, { stiffness: 150, damping: 18 });
+  const rotateY = useSpring(tiltY, { stiffness: 150, damping: 18 });
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (images.length < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % images.length), 3200);
+    return () => clearInterval(id);
+  }, [images.length]);
+
+  function tilt(e: MouseEvent<HTMLDivElement>) {
+    if (reduce) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    tiltY.set(((e.clientX - box.left) / box.width - 0.5) * 10);
+    tiltX.set(-((e.clientY - box.top) / box.height - 0.5) * 10);
+  }
+
+  return (
+    <div style={{ perspective: 1200 }} className="w-full">
+      <motion.div
+        onMouseMove={tilt}
+        onMouseLeave={() => {
+          tiltX.set(0);
+          tiltY.set(0);
+        }}
+        style={{ rotateX, rotateY }}
+        className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl shadow-purple-950/60"
+      >
+        <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-3">
+          <span className="h-3 w-3 rounded-full bg-red-400/80" />
+          <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
+          <span className="h-3 w-3 rounded-full bg-green-400/80" />
+          <span className="ml-3 truncate rounded-md bg-black/40 px-3 py-1 font-mono text-xs text-white/50">
+            {new URL(link).host}
+          </span>
+        </div>
+        <div className="relative aspect-video">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={index}
+              className="absolute inset-0"
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease }}
+            >
+              <Image
+                src={images[index]}
+                alt={`${title} screenshot ${index + 1}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 580px"
+                className="object-cover object-top"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </motion.div>
+      {images.length > 1 && (
+        <div className="mt-4 flex justify-center gap-2">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Show ${title} screenshot ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === index ? "w-8 bg-orange-400" : "w-3 bg-white/30 hover:bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const flip = index % 2 === 1;
+
+  return (
+    <div
+      ref={ref}
+      className={`flex flex-col items-center gap-12 md:gap-16 ${
+        flip ? "md:flex-row-reverse" : "md:flex-row"
+      }`}
+    >
+      <motion.div
+        className="w-full md:w-1/2"
+        initial={{ opacity: 0, x: flip ? 60 : -60 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.9, ease }}
+      >
+        <p className="font-mono text-sm text-orange-300/80">
+          {String(index + 1).padStart(2, "0")}
+        </p>
+        <h3 className="mt-2 text-3xl font-bold text-white sm:text-4xl">{project.title}</h3>
+        <p className="mt-1 text-white/60">{project.role}</p>
+        <p className="mt-5 text-white/80 sm:text-lg">{project.desc}</p>
+        <ul className="mt-5 space-y-2">
+          {project.points.map((point) => (
+            <li key={point} className="flex gap-3 text-white/70">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400" />
+              {point}
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {project.stack.map((tech, i) => (
+            <motion.li
+              key={tech}
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 + i * 0.04, ease }}
+              className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-orange-200"
+            >
+              {tech}
+            </motion.li>
+          ))}
+        </ul>
+        <motion.a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          className="group mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-black"
+        >
+          Visit site
+          <FiArrowUpRight className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </motion.a>
+      </motion.div>
+
+      <motion.div style={{ y: reduce ? 0 : y }} className="w-full md:w-1/2">
+        {project.phones ? (
+          <PhoneStack images={project.phones} title={project.title} />
+        ) : (
+          <BrowserFrame images={project.shots ?? []} title={project.title} link={project.link} />
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+export default function Portfolio() {
+  return (
+    <section
+      id="portfolio"
+      className="scroll-mt-20 overflow-x-clip bg-gradient-to-b from-black via-[#140a24] to-[#381a5f] px-5 py-24 text-white sm:py-32"
+    >
+      <SectionTitle eyebrow="Selected work" title="Things I've" accent="built" />
+      <div className="mx-auto max-w-6xl space-y-28 sm:space-y-36">
+        {projects.map((project, i) => (
+          <ProjectRow key={project.title} project={project} index={i} />
+        ))}
+      </div>
+    </section>
+  );
+}
