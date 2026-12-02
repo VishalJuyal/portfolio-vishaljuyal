@@ -1,10 +1,28 @@
 "use client";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Forminit } from "forminit";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiArrowUpRight, FiMail, FiPhone } from "react-icons/fi";
 import { Reveal, SectionTitle } from "./common/Reveal";
 
 const EMAIL = "vishaljuyal237@gmail.com";
+
+// Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
+const FORM_ID = "s89qhkbdwzk";
+// Keys are Forminit's field names: sender.<name> for fi-sender-*, else the {name} of fi-{type}-{name}.
+const FIELD_ERRORS: Record<string, string> = {
+  "sender.firstName": "Please use only letters, spaces, hyphens, apostrophes and periods.",
+  "sender.lastName": "Please use only letters, spaces, hyphens, apostrophes and periods.",
+  "sender.email": "Please enter a valid email address.",
+};
+// Forminit names the failing field in error.fieldName or, today, as the first quoted word of error.message
+function errorText(error?: { error?: string; fieldName?: string; message?: string }): string {
+  const field = error?.fieldName ?? /['"]([^'"]+)['"]/.exec(error?.message ?? "")?.[1];
+  if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
+  if (error?.error === "TOO_MANY_REQUESTS") return "Please wait a few seconds and try again.";
+  return "Something went wrong. Please try again.";
+}
+const forminit = new Forminit();
 
 const channels: { icon: ReactNode; label: string; href: string }[] = [
   { icon: <FiMail />, label: EMAIL, href: `mailto:${EMAIL}` },
@@ -16,36 +34,43 @@ const channels: { icon: ReactNode; label: string; href: string }[] = [
 const field =
   "w-full rounded-xl border border-white/10 bg-black/60 p-3 text-white placeholder-white/40 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/30";
 
-type Status = { state: "idle" | "sending" | "sent" | "error"; note?: string };
+type Status = { state: "idle" | "sent" | "error"; note?: string };
 
 export default function Contact() {
   const [preference, setPreference] = useState("");
+  const sendingRef = useRef(false); // synchronous guard against double submits
+  const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
-  // FormSubmit emails each message to EMAIL; the first one sends an "Activate Form" mail instead.
-  async function send(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setStatus({ state: "sending" });
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sendingRef.current) return;
+    const form = event.currentTarget; // capture before any await
+    const fd = new FormData(form);
+    // curly apostrophes in sender names reject the submission
+    for (const k of ["fi-sender-firstName", "fi-sender-lastName"]) {
+      const v = fd.get(k);
+      if (typeof v === "string") fd.set(k, v.replace(/[‘’]/g, "'"));
+    }
+    sendingRef.current = true;
+    setSending(true);
+    setStatus({ state: "idle" });
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          ...Object.fromEntries(new FormData(form)),
-          _subject: "New message from your portfolio",
-          _template: "table",
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== "true") {
-        throw new Error(data.message || "The message could not be sent.");
+      const { data, error } = await forminit.submit(FORM_ID, fd);
+      if (error || typeof data?.hashId !== "string") {
+        console.error("Forminit:", error ?? data);
+        setStatus({ state: "error", note: errorText(error) });
+        return;
       }
       form.reset();
       setPreference("");
       setStatus({ state: "sent" });
     } catch (err) {
-      setStatus({ state: "error", note: err instanceof Error ? err.message : undefined });
+      console.error("Forminit:", err);
+      setStatus({ state: "error", note: "Something went wrong. Please try again." });
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
     }
   }
 
@@ -81,13 +106,13 @@ export default function Contact() {
         <Reveal delay={0.1}>
           <form onSubmit={send} className="space-y-4 rounded-3xl border border-white/10 bg-[#0b0b0e] p-6 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
-              <input className={field} placeholder="First Name" aria-label="First name" name="first_name" required />
-              <input className={field} placeholder="Last Name" aria-label="Last name" name="last_name" required />
-              <input className={field} placeholder="Email" aria-label="Email" name="email" type="email" required />
+              <input className={field} placeholder="First Name" aria-label="First name" name="fi-sender-firstName" required />
+              <input className={field} placeholder="Last Name" aria-label="Last name" name="fi-sender-lastName" required />
+              <input className={field} placeholder="Email" aria-label="Email" name="fi-sender-email" type="email" required />
               <select
                 className={field}
                 aria-label="Preference"
-                name="preference"
+                name="fi-select-preference"
                 value={preference}
                 onChange={(e) => setPreference(e.target.value)}
                 required
@@ -103,18 +128,18 @@ export default function Contact() {
               className={field}
               placeholder="Your Message"
               aria-label="Message"
-              name="message"
+              name="fi-text-message"
               rows={5}
               required
             />
-            {/* Honeypot: people never see it, bots fill it, and FormSubmit drops those messages. */}
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+            {/* Forminit's honeypot: people never see it, bots fill it. */}
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <button
               type="submit"
-              disabled={status.state === "sending"}
+              disabled={sending}
               className="w-full rounded-xl bg-white py-3 text-lg font-semibold text-black transition-colors hover:bg-white/90 disabled:opacity-60"
             >
-              {status.state === "sending" ? "Sending…" : "Send Message"}
+              {sending ? "Sending…" : "Send Message"}
             </button>
             <p role="status" aria-live="polite" className="min-h-[1.5rem] text-sm">
               {status.state === "sent" && (
@@ -122,7 +147,7 @@ export default function Contact() {
               )}
               {status.state === "error" && (
                 <span className="text-red-400">
-                  {status.note || "The message could not be sent."} You can also email me at {EMAIL}.
+                  {status.note} You can also email me at {EMAIL}.
                 </span>
               )}
             </p>
