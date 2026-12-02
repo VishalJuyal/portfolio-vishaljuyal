@@ -27,7 +27,7 @@ const forminit = new Forminit();
 const channels: { icon: ReactNode; label: string; href: string }[] = [
   { icon: <FiMail />, label: EMAIL, href: `mailto:${EMAIL}` },
   { icon: <FiPhone />, label: "+91 9871560356", href: "tel:+919871560356" },
-  { icon: <FaLinkedin />, label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-juyal-b1328a208" },
+  { icon: <FaLinkedin />, label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-b1328a208/" },
   { icon: <FaGithub />, label: "GitHub", href: "https://github.com/VishalJuyal" },
 ];
 

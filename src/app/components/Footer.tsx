@@ -2,7 +2,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
 const socials = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-juyal-b1328a208", icon: <FaLinkedin size={20} /> },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-b1328a208/", icon: <FaLinkedin size={20} /> },
   { label: "GitHub", href: "https://github.com/VishalJuyal", icon: <FaGithub size={20} /> },
   { label: "X", href: "https://x.com/VishalJuyal9", icon: <FaXTwitter size={20} /> },
 ];

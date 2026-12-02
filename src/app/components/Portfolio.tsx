@@ -3,9 +3,9 @@ import Image, { type StaticImageData } from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import glimAbc from "../assets/glimtalk-abc.webp";
-import glimTutor from "../assets/glimtalk-tutor.webp";
-import glimHindi from "../assets/glimtalk-hindi.webp";
+import glimLesson from "../assets/glimtalk-lesson.webp";
+import glimLearn from "../assets/glimtalk-learn.webp";
+import glimChat from "../assets/glimtalk-chat.webp";
 import dispatchino from "../assets/dispatchino.jpg";
 import agritech from "../assets/agritech.jpg";
 import assimilate from "../assets/projectAssimilate.png";
@@ -21,7 +21,7 @@ type Featured = {
   stats: [string, string][];
   tags: string[];
   link: string;
-  phones?: StaticImageData[];
+  phones?: { src: StaticImageData; alt: string }[];
   shot?: StaticImageData;
 };
 
@@ -45,7 +45,11 @@ const featured: Featured[] = [
     ],
     tags: ["React", "TypeScript", "Express", "Turso", "Clerk", "PostHog"],
     link: "https://glimtalk.com",
-    phones: [glimAbc, glimTutor, glimHindi],
+    phones: [
+      { src: glimLesson, alt: "GlimTalk lesson “A or an?” explained in Hindi" },
+      { src: glimLearn, alt: "GlimTalk learning path with a 7-day streak" },
+      { src: glimChat, alt: "Glim, the AI tutor, correcting a café order" },
+    ],
   },
   {
     no: "02 / Dispatchino",
@@ -107,7 +111,7 @@ const more: More[] = [
 
 const tag = "rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-xs text-white/75";
 
-function Phones({ images, title }: { images: StaticImageData[]; title: string }) {
+function Phones({ images }: { images: { src: StaticImageData; alt: string }[] }) {
   const place = [
     "bottom-[-70px] w-[150px] sm:w-[180px] -translate-x-[140%] -rotate-[10deg] group-hover:-translate-x-[150%] group-hover:-rotate-[13deg]",
     "z-10 bottom-[-30px] w-[170px] sm:w-[200px] -translate-x-1/2 group-hover:-translate-y-2",
@@ -118,8 +122,8 @@ function Phones({ images, title }: { images: StaticImageData[]; title: string })
       {images.map((img, i) => (
         <Image
           key={i}
-          src={img}
-          alt={`${title} app screen ${i + 1}`}
+          src={img.src}
+          alt={img.alt}
           sizes="200px"
           className={`absolute left-1/2 h-auto rounded-3xl border-[6px] border-[#111] shadow-2xl shadow-black/60 transition-transform duration-700 ${place[i]}`}
         />
@@ -189,7 +193,7 @@ function FeaturedCard({
         </div>
       </div>
       {project.phones ? (
-        <Phones images={project.phones} title={project.title} />
+        <Phones images={project.phones} />
       ) : (
         project.shot && (
           <div className="relative overflow-hidden border-t border-white/10 bg-[#0e0907] bg-[radial-gradient(70%_70%_at_60%_100%,rgba(251,146,60,0.3),transparent)] pl-8 pt-8 sm:pl-11 sm:pt-11 md:border-l md:border-t-0">
