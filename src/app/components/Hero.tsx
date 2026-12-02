@@ -1,6 +1,8 @@
 "use client";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import profilePic from "../assets/profilepic.png";
 import { ease } from "./common/Reveal";
 
 const roles = ["voice AI", "LLM agents", "RAG chatbots", "full-stack apps"];
@@ -68,9 +70,38 @@ export default function Hero() {
   });
 
   return (
-    <section id="top" className="relative px-5 pb-10 pt-32 text-center sm:pt-44">
+    <section id="top" className="relative px-5 pb-10 pt-28 text-center sm:pt-36">
       <motion.div
-        {...fade(0)}
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, ease }}
+        className="relative mx-auto mb-7 h-28 w-28 sm:h-32 sm:w-32"
+      >
+        <div
+          aria-hidden
+          className="absolute -inset-1.5 rounded-full bg-gradient-to-br from-orange-400 via-pink-400 to-violet-400 opacity-70 blur-lg"
+        />
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="relative h-full w-full overflow-hidden rounded-full border-2 border-white/25 bg-[#140c24] bg-[radial-gradient(circle_at_50%_30%,#3b1d6e,#140c24)]"
+        >
+          <Image
+            src={profilePic}
+            alt="Vishal Juyal"
+            priority
+            sizes="128px"
+            className="h-full w-full object-cover object-top"
+          />
+        </motion.div>
+        <span
+          aria-hidden
+          className="absolute bottom-1.5 right-1.5 h-4 w-4 rounded-full border-2 border-black bg-emerald-400"
+        />
+      </motion.div>
+
+      <motion.div
+        {...fade(0.1)}
         className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-sm text-white/60 backdrop-blur"
       >
         &gt; building <span className="text-orange-400">{typed}</span>
