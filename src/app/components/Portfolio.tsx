@@ -9,6 +9,7 @@ import glimHindi from "../assets/glimtalk-hindi.webp";
 import dispatchino from "../assets/dispatchino.jpg";
 import agritech from "../assets/agritech.jpg";
 import assimilate from "../assets/projectAssimilate.png";
+import hospicash from "../assets/hospicash.jpg";
 import { Reveal, SectionTitle } from "./common/Reveal";
 
 type Featured = {
@@ -75,7 +76,7 @@ type More = {
   desc: string;
   tags: string[];
   link?: string;
-  image?: StaticImageData;
+  image: StaticImageData;
 };
 
 const more: More[] = [
@@ -92,6 +93,7 @@ const more: More[] = [
     desc: "Built the Hospicash product end to end, including claim management. Also moved the motor-policy journey from PHP to Next.js and led a platform revamp that helped lift web traffic 30%.",
     tags: ["React", "Node.js", "TypeScript", "MongoDB"],
     link: "https://www.insurancedekho.com/health-insurance/hospital-cash",
+    image: hospicash,
   },
   {
     meta: "Assimilate",
@@ -204,29 +206,6 @@ function FeaturedCard({
   );
 }
 
-function ClaimSteps() {
-  const steps = ["Policy bought", "Claim filed", "Claim approved"];
-  return (
-    <div className="flex h-full flex-col justify-center gap-3 bg-[#070b10] bg-[radial-gradient(80%_90%_at_80%_100%,rgba(56,189,248,0.18),transparent)] p-6">
-      {steps.map((step, i) => (
-        <div key={step} className="flex items-center gap-3 text-sm text-white/80">
-          <span
-            className={`grid h-[22px] w-[22px] place-items-center rounded-full border border-sky-400/40 bg-sky-400/15 text-[11px] text-sky-300 ${
-              i === steps.length - 1 ? "claim-ring" : ""
-            }`}
-          >
-            {i === steps.length - 1 ? "●" : "✓"}
-          </span>
-          {step}
-        </div>
-      ))}
-      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
-        <span className="claim-fill block h-full w-[8%] rounded-full bg-gradient-to-r from-sky-400 to-violet-400" />
-      </div>
-    </div>
-  );
-}
-
 // Moves a soft orange light under the mouse.
 function glow(e: MouseEvent<HTMLElement>) {
   const box = e.currentTarget.getBoundingClientRect();
@@ -246,17 +225,13 @@ function MoreCard({ project }: { project: More }) {
         }}
       />
       <div className="relative h-[210px] overflow-hidden border-b border-white/10">
-        {project.image ? (
-          <Image
+        <Image
             src={project.image}
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 380px"
             className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
-        ) : (
-          <ClaimSteps />
-        )}
       </div>
       <div className="p-6">
         <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-orange-400">{project.meta}</p>
@@ -325,16 +300,19 @@ export default function Portfolio() {
   return (
     <section id="work" className="relative mx-auto max-w-[1180px] scroll-mt-24 px-5 pb-16 pt-24 sm:pt-36">
       <SectionTitle eyebrow="// work" title="Featured work" right="scroll ↓" />
-      {featured.map((project, i) => (
-        <FeaturedCard
-          key={project.title}
-          project={project}
-          index={i}
-          cardRef={(el) => {
-            cards.current[i] = el;
-          }}
-        />
-      ))}
+      {/* Own wrapper, so the sticky cards stop sticking before "More projects". */}
+      <div className="relative">
+        {featured.map((project, i) => (
+          <FeaturedCard
+            key={project.title}
+            project={project}
+            index={i}
+            cardRef={(el) => {
+              cards.current[i] = el;
+            }}
+          />
+        ))}
+      </div>
 
       <div className="mt-24">
         <SectionTitle eyebrow="// more" title="More projects" right={`(0${more.length})`} />

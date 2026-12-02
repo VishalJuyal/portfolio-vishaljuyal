@@ -1,11 +1,13 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiArrowUpRight, FiMail, FiPhone } from "react-icons/fi";
 import { Reveal, SectionTitle } from "./common/Reveal";
 
+const EMAIL = "vishaljuyal237@gmail.com";
+
 const channels: { icon: ReactNode; label: string; href: string }[] = [
-  { icon: <FiMail />, label: "vishaljuyal237@gmail.com", href: "mailto:vishaljuyal237@gmail.com" },
+  { icon: <FiMail />, label: EMAIL, href: `mailto:${EMAIL}` },
   { icon: <FiPhone />, label: "+91 9871560356", href: "tel:+919871560356" },
   { icon: <FaLinkedin />, label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-juyal-b1328a208" },
   { icon: <FaGithub />, label: "GitHub", href: "https://github.com/VishalJuyal" },
@@ -14,8 +16,38 @@ const channels: { icon: ReactNode; label: string; href: string }[] = [
 const field =
   "w-full rounded-xl border border-white/10 bg-black/60 p-3 text-white placeholder-white/40 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/30";
 
+type Status = { state: "idle" | "sending" | "sent" | "error"; note?: string };
+
 export default function Contact() {
   const [preference, setPreference] = useState("");
+  const [status, setStatus] = useState<Status>({ state: "idle" });
+
+  // FormSubmit emails each message to EMAIL; the first one sends an "Activate Form" mail instead.
+  async function send(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus({ state: "sending" });
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(new FormData(form)),
+          _subject: "New message from your portfolio",
+          _template: "table",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") {
+        throw new Error(data.message || "The message could not be sent.");
+      }
+      form.reset();
+      setPreference("");
+      setStatus({ state: "sent" });
+    } catch (err) {
+      setStatus({ state: "error", note: err instanceof Error ? err.message : undefined });
+    }
+  }
 
   return (
     <section id="contact" className="relative mx-auto max-w-[1180px] scroll-mt-24 px-5 pb-28 pt-20 sm:pt-28">
@@ -47,11 +79,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <form
-            action="https://getform.io/f/bmddxera"
-            method="POST"
-            className="space-y-4 rounded-3xl border border-white/10 bg-[#0b0b0e] p-6 sm:p-8"
-          >
+          <form onSubmit={send} className="space-y-4 rounded-3xl border border-white/10 bg-[#0b0b0e] p-6 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
               <input className={field} placeholder="First Name" aria-label="First name" name="first_name" required />
               <input className={field} placeholder="Last Name" aria-label="Last name" name="last_name" required />
@@ -79,12 +107,25 @@ export default function Contact() {
               rows={5}
               required
             />
+            {/* Honeypot: people never see it, bots fill it, and FormSubmit drops those messages. */}
+            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <button
               type="submit"
-              className="w-full rounded-xl bg-white py-3 text-lg font-semibold text-black transition-colors hover:bg-white/90"
+              disabled={status.state === "sending"}
+              className="w-full rounded-xl bg-white py-3 text-lg font-semibold text-black transition-colors hover:bg-white/90 disabled:opacity-60"
             >
-              Send Message
+              {status.state === "sending" ? "Sending…" : "Send Message"}
             </button>
+            <p role="status" aria-live="polite" className="min-h-[1.5rem] text-sm">
+              {status.state === "sent" && (
+                <span className="text-emerald-400">Thanks! Your message was sent. I&apos;ll reply soon.</span>
+              )}
+              {status.state === "error" && (
+                <span className="text-red-400">
+                  {status.note || "The message could not be sent."} You can also email me at {EMAIL}.
+                </span>
+              )}
+            </p>
           </form>
         </Reveal>
       </div>
